@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qalb-e-Noor Chat</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../style.css">
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- Liquid Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="../assets/logo.png"
+                    style="height: 45px; margin-right: 10px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));">
+                Qalb-e-Noor
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">হোম</a>
+                <a href="../salah-tracker/index.html">সালাহ ট্র্যাকার</a>
+                <a href="chat.html" class="active">চ্যাট বোর্ড</a>
+            </div>
+            <div class="nav-actions">
+                <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container chat-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-card" id="chatSidebar">
+            <div class="sidebar-header"
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="font-size: 1.2rem;">AI Models</h3>
+                <div class="compare-toggle-wrapper" style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 0.8rem; color: #aaa;">Compare</span>
+                    <label class="switch">
+                        <input type="checkbox" id="compareModeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="model-list" id="modelList">
+
+                <!-- Category: Quran -->
+                <div class="model-category">
+                    <div class="category-header">
+                        <span><i class="fa-solid fa-book-quran"></i> Al-Quran</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="category-items">
+                        <div class="model-item active" data-model="quran_general">
+                            <input type="checkbox" class="compare-checkbox" value="quran_general">
+                            <span>Quranic Guide (General)</span>
+                        </div>
+                        <div class="model-item" data-model="quran_tafsir">
+                            <input type="checkbox" class="compare-checkbox" value="quran_tafsir">
+                            <span>Tafsir Ibn Kathir</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Hadith -->
+                <div class="model-category">
+                    <div class="category-header">
+                        <span><i class="fa-solid fa-scroll"></i> Al-Hadith</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="category-items">
+                        <div class="model-item" data-model="hadith_bukhari">
+                            <input type="checkbox" class="compare-checkbox" value="hadith_bukhari">
+                            <span>Sahih Al-Bukhari</span>
+                        </div>
+                        <div class="model-item" data-model="hadith_muslim">
+                            <input type="checkbox" class="compare-checkbox" value="hadith_muslim">
+                            <span>Sahih Muslim</span>
+                        </div>
+                        <div class="model-item" data-model="hadith_tirmidhi">
+                            <input type="checkbox" class="compare-checkbox" value="hadith_tirmidhi">
+                            <span>Jami At-Tirmidhi</span>
+                        </div>
+                        <div class="model-item" data-model="hadith_abu_dawood">
+                            <input type="checkbox" class="compare-checkbox" value="hadith_abu_dawood">
+                            <span>Sunan Abu Dawood</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Fiqh -->
+                <div class="model-category">
+                    <div class="category-header">
+                        <span><i class="fa-solid fa-scale-balanced"></i> Fiqh (Jurisprudence)</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="category-items">
+                        <div class="model-item" data-model="fiqh_hanafi">
+                            <input type="checkbox" class="compare-checkbox" value="fiqh_hanafi">
+                            <span>Hanafi Madhhab</span>
+                        </div>
+                        <div class="model-item" data-model="fiqh_shafi">
+                            <input type="checkbox" class="compare-checkbox" value="fiqh_shafi">
+                            <span>Shafi Madhhab</span>
+                        </div>
+                        <div class="model-item" data-model="fiqh_maliki">
+                            <input type="checkbox" class="compare-checkbox" value="fiqh_maliki">
+                            <span>Maliki Madhhab</span>
+                        </div>
+                        <div class="model-item" data-model="fiqh_hanbali">
+                            <input type="checkbox" class="compare-checkbox" value="fiqh_hanbali">
+                            <span>Hanbali Madhhab</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category: Specialized -->
+                <div class="model-category">
+                    <div class="category-header">
+                        <span><i class="fa-solid fa-layer-group"></i> Specialized</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="category-items">
+                        <div class="model-item" data-model="history">
+                            <input type="checkbox" class="compare-checkbox" value="history">
+                            <span>Islamic History</span>
+                        </div>
+                        <div class="model-item" data-model="finance">
+                            <input type="checkbox" class="compare-checkbox" value="finance">
+                            <span>Islamic Finance</span>
+                        </div>
+                        <div class="model-item" data-model="mental">
+                            <input type="checkbox" class="compare-checkbox" value="mental">
+                            <span>Mental Health</span>
+                        </div>
+                        <div class="model-item" data-model="parenting">
+                            <input type="checkbox" class="compare-checkbox" value="parenting">
+                            <span>Parenting Coach</span>
+                        </div>
+                        <div class="model-item" data-model="comparative">
+                            <input type="checkbox" class="compare-checkbox" value="comparative">
+                            <span>Comparative Religion</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="chat-area glass-card">
+            <div class="chat-header">
+                <div>
+                    <h3 id="currentModelName">Quranic Guide</h3>
+                    <div style="font-size: 0.8rem; color: #aaa; display: flex; align-items: center; gap: 5px;">
+                        <span style="width: 8px; height: 8px; background: #00ff88; border-radius: 50%;"></span>
+                        Ready to help
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <!-- Messages injected here -->
+            </div>
+
+            <div class="message-input-area">
+                <input type="text" class="chat-input" id="messageInput" placeholder="এখানে লিখুন..." autocomplete="off">
+                <button class="gradient-btn" id="sendBtn" style="padding: 12px 20px;"><i
+                        class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Mobile Toggle -->
+    <div style="position: fixed; bottom: 20px; right: 20px; z-index: 101;" class="mobile-toggle-btn"
+        onclick="toggleSidebar()">
+        <button class="gradient-btn"
+            style="width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <i class="fa-solid fa-layer-group"></i>
+        </button>
+    </div>
+
+    <script src="../chat.js?v=3"></script>
+
+    <script>
+        // Simple Sidebar Toggle Logic for Mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('chatSidebar');
+            if (sidebar.style.display === 'flex') {
+                sidebar.style.display = 'none';
+            } else {
+                sidebar.style.display = 'flex';
+                sidebar.style.position = 'fixed';
+                sidebar.style.top = '100px';
+                sidebar.style.left = '20px';
+                sidebar.style.bottom = '20px';
+                sidebar.style.width = '280px';
+                sidebar.style.zIndex = '2000';
+            }
+        }
+    </script>
+</body>
+
+</html>

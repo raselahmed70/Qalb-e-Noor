@@ -1,0 +1,393 @@
+/* Salah Tracker Specific Styles - Premium Apple Liquid */
+
+/* Reuse Global Glass Basics via inherit or just re-define if import fails */
+/* We will assume main style.css handles the body and nav. Here we just key specific elements */
+
+.st-hero {
+    padding: 120px 0 40px;
+    text-align: center;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    /* Wider middle column */
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.card {
+    padding: 30px;
+}
+
+/* Profile Section */
+.profile-card {
+    text-align: center;
+    background: rgba(30, 30, 30, 0.3);
+    /* Slightly darker for contrast */
+}
+
+/* Premium Inputs */
+.st-input,
+.donation-input-group input {
+    width: 100%;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+
+.st-input:focus,
+.donation-input-group input:focus {
+    background: rgba(0, 0, 0, 0.4);
+    border-color: rgba(0, 255, 136, 0.5);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+    outline: none;
+    transform: scale(1.01);
+}
+
+.avatar-upload {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    padding: 5px;
+    /* Inner border space */
+}
+
+.avatar-upload img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.upload-btn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: #fff;
+    color: #000;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.upload-btn:hover {
+    transform: scale(1.1);
+}
+
+.stats-mini {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+}
+
+.stats-mini strong {
+    font-size: 1.4rem;
+    background: linear-gradient(to right, #00C9FF, #92FE9D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.stats-mini span {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Tracker Section - Liquid Toggles */
+.salah-list {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.salah-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid transparent;
+}
+
+.salah-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(5px);
+}
+
+.salah-item input {
+    display: none;
+}
+
+/* Custom Checkbox -> Glowing Dot/Icon */
+.checkmark {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.checkmark i {
+    font-size: 14px;
+    color: black;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s;
+}
+
+/* Checked State */
+.salah-item input:checked~.checkmark {
+    background: #00ff88;
+    border-color: #00ff88;
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+    transform: scale(1.1);
+}
+
+.salah-item input:checked~.checkmark::after {
+    content: '';
+    /* No font-awesome here, handled by class if present, or just use css for check */
+    width: 6px;
+    height: 12px;
+    border: solid black;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    display: block;
+    margin-top: -2px;
+}
+
+.donation-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.donation-input-group {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-top: 15px;
+}
+
+.donation-input-group .currency-symbol {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #92FE9D;
+    font-weight: bold;
+    z-index: 2;
+}
+
+.donation-input-group input {
+    padding-left: 40px;
+    margin-bottom: 0;
+}
+
+/* Leaderboard - Sleek List */
+.leaderboard-list {
+    margin-top: 20px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.lb-item {
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    margin-bottom: 8px;
+    border-radius: 16px;
+    transition: background 0.2s;
+}
+
+.lb-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.lb-rank {
+    width: 35px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.4);
+    font-family: 'Outfit', sans-serif;
+}
+
+.lb-rank.top-1 {
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    font-size: 1.3rem;
+}
+
+.lb-rank.top-2 {
+    color: #C0C0C0;
+    font-size: 1.2rem;
+}
+
+.lb-rank.top-3 {
+    color: #CD7F32;
+    font-size: 1.1rem;
+}
+
+.lb-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    margin-right: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.lb-info {
+    flex: 1;
+}
+
+.lb-name {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.lb-badges {
+    display: flex;
+    gap: 4px;
+}
+
+.s-badge {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0;
+    /* Hide text, just bubbles */
+}
+
+/* Active Dots */
+.s-badge.f {
+    background: #FF9F1C;
+    box-shadow: 0 0 5px #FF9F1C;
+}
+
+.s-badge.d {
+    background: #FFBF69;
+    box-shadow: 0 0 5px #FFBF69;
+}
+
+.s-badge.a {
+    background: #CBF3F0;
+    box-shadow: 0 0 5px #CBF3F0;
+}
+
+.s-badge.m {
+    background: #2EC4B6;
+    box-shadow: 0 0 5px #2EC4B6;
+}
+
+.s-badge.i {
+    background: #9B5DE5;
+    box-shadow: 0 0 5px #9B5DE5;
+}
+
+.d-badge {
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-left: 8px;
+}
+
+.lb-score {
+    font-weight: 700;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 5px 12px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+/* Disclaimer */
+.islamic-disclaimer {
+    background: rgba(255, 215, 0, 0.05);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    color: rgba(255, 215, 0, 0.9);
+    padding: 16px;
+    border-radius: 16px;
+    margin-top: 25px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: start;
+    gap: 12px;
+    line-height: 1.5;
+}
+
+/* Toast Notification */
+.st-toast {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(20, 20, 20, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 14px 30px;
+    border-radius: 50px;
+    font-weight: 500;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2000;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+    .st-hero {
+        padding: 110px 0 30px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .salah-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}

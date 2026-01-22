@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qalb-e-Noor - Your AI Knowledge Companion</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Particles Galaxy Background -->
+    <div id="particles-js" style="position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -3;"></div>
+
+    <!-- Liquid Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- ... (rest of body) ... -->
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="js/translations.js"></script>
+    <script src="script.js"></script>
+
+
+    <!-- Navigation -->
+    <nav class="glass-navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="assets/logo.png"
+                    style="height: 45px; margin-right: 10px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));">
+                Qalb-e-Noor
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="active" data-i18n="nav-home">হোম</a>
+                <a href="#features" data-i18n="nav-models">মডেলসমূহ</a>
+                <a href="salah-tracker/index.html" data-i18n="nav-tracker">সালাহ ট্র্যাকার</a>
+                <a href="pages/chat.html" data-i18n="nav-chat">চ্যাট বোর্ড</a>
+                <a href="#" data-i18n="nav-pricing">প্রাইসিং</a>
+            </div>
+            <div class="nav-actions">
+                <button class="gradient-btn" id="langToggle"
+                    style="padding: 10px; border-radius: 50%; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-right: 10px;">
+                    <i class="fa-solid fa-globe"></i>
+                </button>
+                <button class="gradient-btn" onclick="window.location.href='pages/chat.html'">শুরু করুন</button>
+                <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge"><i class="fa-solid fa-sparkles"></i> <span data-i18n="hero-badge">AI Powered
+                        Knowledge</span></div>
+                <h1 data-i18n="hero-title">আপনার ব্যক্তিগত <br> ইসলামিক এআই গাইড</h1>
+                <p data-i18n="hero-desc">কুরআন, হাদিস এবং ফিকহ্ এর সঠিক জ্ঞান অর্জনের জন্য আমাদের বিশেষায়িত এআই
+                    মডেলগুলোর সাথে চ্যাট করুন।
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; margin-top: 30px;">
+                    <button class="primary-btn" onclick="window.location.href='pages/chat.html'"
+                        data-i18n="hero-cta-1"><i class="fa-solid fa-message"></i> চ্যাট শুরু করুন</button>
+                    <button class="gradient-btn" onclick="window.location.href='#features'" data-i18n="hero-cta-2"><i
+                            class="fa-solid fa-layer-group"></i> মডেল দেখুন</button>
+                </div>
+            </div>
+
+            <!-- Restored 3D Visuals -->
+            <div class="hero-graphics">
+                <div class="floating-card card-1 glass-card">
+                    <i class="fa-solid fa-quran"></i>
+                    <div>
+                        <strong data-i18n="card-1-title">Quranic Guide</strong>
+                        <div style="font-size: 0.8rem; color: #ddd; opacity: 0.8;" data-i18n="card-1-desc">Tafsir &
+                            Context</div>
+                    </div>
+                </div>
+                <div class="floating-card card-2 glass-card">
+                    <i class="fa-solid fa-scroll"></i>
+                    <div>
+                        <strong data-i18n="card-2-title">Hadith Expert</strong>
+                        <div style="font-size: 0.8rem; color: #ddd; opacity: 0.8;" data-i18n="card-2-desc">Sahih
+                            Verification</div>
+                    </div>
+                </div>
+                <div class="graphic-orb"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Models Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 15px;" data-i18n="sec-models-title">বিশেষায়িত এআই মডেল
+                </h2>
+                <p style="color: rgba(255,255,255,0.7);" data-i18n="sec-models-desc">প্রতিটি বিষয়ের জন্য আলাদা বিশেষজ্ঞ
+                    এআই</p>
+            </div>
+            <div class="features-grid">
+                <!-- Card 1 -->
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-quran"></i></div>
+                    <h3 data-i18n="feat-1-title">Quranic Guide</h3>
+                    <p style="color: #ccc; margin-top: 15px;" data-i18n="feat-1-desc">তাফসির এবং আয়াতের প্রেক্ষাপট
+                        সম্পর্কে জানুন।</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-scroll"></i></div>
+                    <h3 data-i18n="feat-2-title">Hadith Expert</h3>
+                    <p style="color: #ccc; margin-top: 15px;" data-i18n="feat-2-desc">সিহাহ সিত্তাহ সহ বিশুদ্ধ হাদিস
+                        গ্রন্থের রেফারেন্স।</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-coins"></i></div>
+                    <h3 data-i18n="feat-3-title">Islamic Finance</h3>
+                    <p style="color: #ccc; margin-top: 15px;" data-i18n="feat-3-desc">হালাল বিনিয়োগ এবং যাকাত
+                        ক্যালকুলেশন।</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-child-reaching"></i></div>
+                    <h3 data-i18n="feat-4-title">Parenting Coach</h3>
+                    <p style="color: #ccc; margin-top: 15px;" data-i18n="feat-4-desc">শিশুদের ইসলামিক পদ্ধতিতে
+                        লালন-পালন।</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-globe"></i></div>
+                    <h3 data-i18n="feat-5-title">Comparative Religion</h3>
+                    <p style="color: #ccc; margin-top: 15px;" data-i18n="feat-5-desc">বিভিন্ন ধর্মের সাথে ইসলামের
+                        তুলনামূলক আলোচনা।</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="feature-card glass-card">
+                    <div class="icon-wrapper"><i class="fa-solid fa-brain"></i></div>
+                    <h3 data-i18n="feat-6-title">Mental Health</h3>
+                    <p style="color: #ccc; margin-top: 15px;" data-i18n="feat-6-desc">কুরআন ও সুন্নাহর আলোকে মানসিক
+                        প্রশান্তি।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="border-top: 1px solid rgba(255,255,255,0.1); padding: 50px 0; background: rgba(0,0,0,0.3);">
+        <div class="container" style="text-align: center;">
+            <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                <i class="fa-solid fa-kaaba"></i> Islamic AI
+            </div>
+            <p style="color: rgba(255,255,255,0.5);">&copy; 2026 Islamic AI Platform. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

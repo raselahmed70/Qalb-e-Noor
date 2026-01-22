@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qalb-e-Noor - Salah Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&family=Outfit:wght@300;400;600;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- Particles Galaxy Background (Copied for consistency, JS will re-init) -->
+    <div id="particles-js" style="position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: -3;"></div>
+
+    <!-- Liquid Background Blobs -->
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="../assets/logo.png"
+                    style="height: 45px; margin-right: 10px; filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));">
+                Qalb-e-Noor
+            </div>
+            <div class="nav-links">
+                <a href="../index.html">হোম</a>
+                <a href="index.html" class="active">সালাহ ট্র্যাকার</a>
+                <a href="../pages/chat.html">চ্যাট বোর্ড</a>
+            </div>
+            <div class="nav-actions">
+                <div class="mobile-toggle" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="st-hero">
+        <div class="container text-center">
+            <h1 class="gradient-text">আপনার প্রতিদিনের আমল</h1>
+            <p>নামাজ বেহেশতের চাবিকাঠি। আসুন আমরা নিয়মিত নামাজ আদায় করি।</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+
+            <!-- Left: Profile & Auth -->
+            <div class="card glass-card profile-card" id="authSection">
+                <h2><i class="fa-solid fa-user-circle"></i> প্রোফাইল</h2>
+
+                <!-- Login/Signup Form -->
+                <div id="authForm" style="display: none;">
+                    <p style="font-size: 0.9rem; margin-bottom: 20px;">আপনার ইমেইল দিয়ে শুরু করুন (OTP পাঠানো হবে)।</p>
+                    <input type="email" id="email" placeholder="ইমেইল" class="st-input">
+                    <!-- Password removed for OTP only flow -->
+                    <button class="gradient-btn w-100" onclick="handleAuth()">কোড পাঠান (Send OTP)</button>
+                </div>
+
+                <!-- OTP Verification Form -->
+                <div id="otpSection" style="display: none;">
+                    <p style="font-size: 0.9rem; margin-bottom: 20px;">আপনার ইমেইলে পাঠানো ৬ সংখ্যার কোডটি দিন।</p>
+                    <input type="text" id="otpInput" placeholder="OTP Code" class="st-input"
+                        style="letter-spacing: 5px; text-align: center;">
+                    <button class="gradient-btn w-100" onclick="verifyOtp()">যাচাই করুন (Verify)</button>
+                    <p style="font-size: 0.8rem; margin-top: 10px; cursor: pointer; color: #aaa;" onclick="showAuth()">
+                        ভুল ইমেইল? ফিরে যান</p>
+                </div>
+
+                <!-- Logged In View -->
+                <div id="userProfile" style="display: none; text-align: center;">
+                    <div class="avatar-upload">
+                        <img id="avatarPreview" src="../assets/logo.png" alt="Profile">
+                        <label for="avatarInput" class="upload-btn"><i class="fa-solid fa-camera"></i></label>
+                        <input type="file" id="avatarInput" accept="image/*" hidden>
+                    </div>
+                    <div class="user-info-group">
+                        <h3 id="userName" style="display:inline-block;">User Name</h3>
+                        <i class="fa-solid fa-pen-to-square edit-icon" onclick="toggleEditName()"
+                            style="cursor: pointer; color: #aaa; margin-left: 10px;" title="Edit Name"></i>
+                    </div>
+
+                    <div id="editNameGroup" style="display: none; margin-top: 10px;">
+                        <input type="text" id="newNameInput" class="st-input" placeholder="নতুন নাম"
+                            style="padding: 5px; width: 70%; display:inline-block;">
+                        <button class="btn-sm" onclick="saveName()"
+                            style="background: #00ff88; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer;"><i
+                                class="fa-solid fa-check"></i></button>
+                    </div>
+                    <p id="userStreak" style="color: #00ff88;">🔥 0 Days Consistency</p>
+                    <button class="btn-outline-danger" onclick="signOut()">লগ আউট</button>
+
+                    <div class="stats-mini">
+                        <div>
+                            <strong id="totalPoints">0</strong>
+                            <span>পয়েন্ট</span>
+                        </div>
+                        <div>
+                            <strong id="totalDonation">$0</strong>
+                            <span>দান</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle: Daily Tracker -->
+            <div class="card glass-card tracker-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-person-praying"></i> আজকের সালাহ</h2>
+                    <span id="currentDate" style="font-size: 0.9rem; color: #aaa;"></span>
+                </div>
+
+                <div class="salah-list">
+                    <label class="salah-item">
+                        <span class="salah-name">ফজর (Fajr)</span>
+                        <input type="checkbox" id="checkFajr" onchange="updateSalah()">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="salah-item">
+                        <span class="salah-name">যোহর (Dhuhr)</span>
+                        <input type="checkbox" id="checkDhuhr" onchange="updateSalah()">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="salah-item">
+                        <span class="salah-name">আসর (Asr)</span>
+                        <input type="checkbox" id="checkAsr" onchange="updateSalah()">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="salah-item">
+                        <span class="salah-name">মাগরিব (Maghrib)</span>
+                        <input type="checkbox" id="checkMaghrib" onchange="updateSalah()">
+                        <span class="checkmark"></span>
+                    </label>
+                    <label class="salah-item">
+                        <span class="salah-name">এশা (Isha)</span>
+                        <input type="checkbox" id="checkIsha" onchange="updateSalah()">
+                        <span class="checkmark"></span>
+                    </label>
+                </div>
+
+                <div class="donation-section">
+                    <label>সদকা / দান (ঐচ্ছিক)</label>
+                    <div class="donation-input-group">
+                        <span class="currency-symbol">৳</span>
+                        <input type="number" id="dailyDonation" placeholder="পরিমাণ" onblur="updateDonation()">
+                    </div>
+                    <small style="color: #aaa;">দান করলে অতিরিক্ত পয়েন্ট যোগ হবে!</small>
+                </div>
+
+                <div class="save-btn-container">
+                    <button class="save-btn" onclick="manualSave()"><i class="fa-solid fa-check"></i> ম্যানুয়ালি সেইভ
+                        করুন</button>
+                </div>
+            </div>
+
+            <!-- Right: Leaderboard -->
+            <div class="card glass-card leaderboard-card">
+                <h2><i class="fa-solid fa-trophy"></i> লিডারবোর্ড</h2>
+                <div class="leaderboard-list" id="leaderboardList">
+                    <!-- Loaded via JS -->
+                    <div style="text-align: center; color: #aaa;">লোডিং...</div>
+                </div>
+
+                <div class="islamic-disclaimer">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <p>“এই র্যাংকিং আল্লাহর কাছে মর্যাদা নির্ধারণ করে না। এটি শুধুমাত্র নিজের আমল পর্যবেক্ষণের জন্য।”
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js?v=6"></script>
+    <!-- Re-using particles config logic briefly or just simple init -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS.load('particles-js', '../assets/particles.json', function () {
+            console.log('particles.js loaded');
+        });
+
+        // Mobile Menu Toggle Reuse
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+    </script>
+</body>
+
+</html>
